@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-logistics-operations-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiLogisticsOperations",
+  "ontologySha256": "10037479ba35603a42d15d92299f7e55d0a9c9bfeab8025897d9d5db2d6bc3ee",
+  "ontologyMetadataSha256": "db382d2074c8833b40e06fa9d618a1d9b877b49ee83330f74958f3e0285d6885",
+  "sdkTreeSha256": "452767470e48737d1ba0bf4accfcc3a79845768690f3f6ba2c25a78203d65bff",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fcdda148f791b4f15e28228f629bdeb2b069b83e7217ba9a362d927d45f4a4f1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "005a8bbf37da18cb659e3cdacc7d0d00e4940bedb34b0115763dae8ff49c0cd6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "03fbfe8179539b24c71c29d72919febbd48941242aaa3c47db4e3233a2ebe4af"
+    },
+    {
+      "path": "sdk/ontology/actions/assignDriverToRoute.ts",
+      "sha256": "87147b3c623dd20dfbbe5c2a5f3c78767eef663c95e736cf49952b69786f54b1"
+    },
+    {
+      "path": "sdk/ontology/actions/completeRoute.ts",
+      "sha256": "9b84a35f06d1a544df72d8b50eb5e4c209870e671f90f66983f6873dd45fd58b"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchShipment.ts",
+      "sha256": "c7a3ff7fe2467be5912025bcfe5c48e485ad19ca56fbb34439d41cf5af3658d2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDeliveryEvent.ts",
+      "sha256": "e74c3e6167006dfe9e570321ce1ba6171fbc11b9156b84a9fa619f6435cd770e"
+    },
+    {
+      "path": "sdk/ontology/actions/updateVehicleAvailability.ts",
+      "sha256": "668cc1390a3e6415d5065aecc9809cb864e6f90e0d735695c6203c09e9ede56d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "11b40fab65c81b6f02dddf37a7f010f11aa86b5e802d2341dc875932322495ae"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "764f6426a77cde3b6bcbe40c4fa9631ceb036a6d38942d1ef2632f7ddcdf567f"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryEvent.ts",
+      "sha256": "dd6858214e92274a64e8536d84b550cca8163047af34ca7abc514b3c29ab518d"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRoute.ts",
+      "sha256": "ab14339f831ff27d99de21f5619eb05de35aef67f00c9fe223f689225a2fd6bc"
+    },
+    {
+      "path": "sdk/ontology/objects/Driver.ts",
+      "sha256": "5db19615dbe9b77c66fcdfe5bd361afa844928ec574bee78717d84ba148e4772"
+    },
+    {
+      "path": "sdk/ontology/objects/Shipment.ts",
+      "sha256": "7e302fb57827ec9bcc4d9a0ec8680b389d24e8d06b86c2a29f52e82d260ed98f"
+    },
+    {
+      "path": "sdk/ontology/objects/Vehicle.ts",
+      "sha256": "5838546daa030d8c8c9b695263fce308e9ddc7c1a7bddb09b606c518997a8154"
+    },
+    {
+      "path": "sdk/ontology/objects/Warehouse.ts",
+      "sha256": "c3c4ddef66cbfc043005c4de89ac7060ab282960674af3b030d48158bd55d8a3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
