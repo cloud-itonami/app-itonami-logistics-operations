@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-logistics-operations
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.logisticsoperations.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-logistics-operations")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 573)
+    (:md/sha256 "20efe4553a770c9a63c400fb14f495afca788f5b7b545aba9423097e1c1251bb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 11908)
+    (:md/sha256 "9a697af29d8d6bafe5a041981c37dfd8bc0463c00b6ac7417b353fad4b29ae98"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 12843)
+    (:md/sha256 "891e88b2afaaaf987ae975acc5e592a2417d1a51d1b10142a595b1ad2eccf0da"))
+
+)

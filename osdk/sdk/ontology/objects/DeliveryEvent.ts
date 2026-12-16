@@ -17,6 +17,7 @@ import type {
 
 export namespace DeliveryEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,15 +28,23 @@ export namespace DeliveryEvent {
     | 'geolocationLng'
     | 'governanceStatus'
     | 'notes'
-    | 'operatorId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shipmentId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentShipment: $SingleLinkAccessor<Shipment>;
+    readonly events: $SingleLinkAccessor<Shipment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +108,21 @@ export namespace DeliveryEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShipmentId'
+     */
+    readonly shipmentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface DeliveryEvent extends $ObjectTypeDefinition {
     strictProps: DeliveryEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeliveryEvent';
-    description: 'A timestamped event in the delivery lifecycle, such as pickup, in-transit scan, attempted delivery, or successful completion.';
+    description: 'An immutable record of a single delivery milestone (pickup, en-route, delivered, failed).';
     displayName: 'Delivery Event';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface DeliveryEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentShipment: $ObjectMetadata.Link<Shipment, false>;
+      events: $ObjectMetadata.Link<Shipment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +255,21 @@ export interface DeliveryEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShipmentId'
+       */
+      shipmentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

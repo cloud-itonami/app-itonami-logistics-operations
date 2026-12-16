@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-logistics-operations")
   (:iri-base "https://itonami.cloud/ns/logistics-operations#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :logistics-operations/Shipment
     (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/trackingNumber :logistics-operations/originWarehouseCode :logistics-operations/destinationAddress :logistics-operations/weightKg :logistics-operations/status :logistics-operations/isPriority])
-    (:invariant "A Shipment's status field must only transition forward through the defined lifecycle; no shipment may be marked delivered without at least o")
-    (:meaning "Enforces that a shipment transitions through valid states (pending → in-transit → delivered/returned) and cannot skip or reverse states."))
+    (:required [:logistics-operations/entityId :logistics-operations/trackingNumber :logistics-operations/originWarehouseId :logistics-operations/destinationAddress :logistics-operations/weightKg :logistics-operations/priority :logistics-operations/dispatchedAt])
+    (:invariant "A Shipment must transition through dispatched → in-transit → delivered or failed; no backward transitions are permitted.")
+    (:meaning "governs"))
 
   (class :logistics-operations/DeliveryRoute
     (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/routeCode :logistics-operations/plannedDurationMinutes :logistics-operations/actualDurationMinutes :logistics-operations/startDepotCode :logistics-operations/status])
-    (:invariant "The sum of weightKg across all Shipments linked to a DeliveryRoute must not exceed the maxPayloadKg of the Vehicle linked to that route.")
-    (:meaning "Ensures that no route exceeds the assigned vehicle's payload capacity when all shipments are aggregated."))
-
-  (class :logistics-operations/Vehicle
-    (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
-    (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/licensePlate :logistics-operations/vehicleType :logistics-operations/maxPayloadKg :logistics-operations/currentOdometerKm :logistics-operations/isAvailable :logistics-operations/lastMaintenanceAt])
-    (:invariant "A Driver may have at most one DeliveryRoute with status 'active' at any given time; attempting a second assignment must be rejected.")
-    (:meaning "Prevents a driver from being assigned to more than one active route simultaneously."))
+    (:required [:logistics-operations/entityId :logistics-operations/routeCode :logistics-operations/assignedDriverId :logistics-operations/plannedStops :logistics-operations/estimatedDurationMinutes :logistics-operations/startedAt :logistics-operations/completedAt])
+    (:invariant "A DeliveryRoute may be assigned to at most one Driver at any point in time; reassignment requires route completion or cancellation.")
+    (:meaning "governs"))
 
   (class :logistics-operations/Driver
     (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/driverName :logistics-operations/licenseClass :logistics-operations/homeDepotCode :logistics-operations/shiftStart :logistics-operations/isActive :logistics-operations/totalDeliveriesToday])
-    (:invariant "The currentOccupancy of a Warehouse must never exceed its capacityUnits; any new shipment assignment that would breach this limit must be re")
-    (:meaning "Guards against over-allocating warehouse capacity when linking shipments to origin warehouses."))
+    (:required [:logistics-operations/entityId :logistics-operations/fullName :logistics-operations/licenseNumber :logistics-operations/homeBaseWarehouseId :logistics-operations/maxDailyStops :logistics-operations/isAvailable :logistics-operations/lastActiveAt])
+    (:invariant "A Vehicle must have isOperational=true and a valid license plate before being linked to a Driver for route execution.")
+    (:meaning "governs"))
 
-  (class :logistics-operations/DeliveryEvent
+  (class :logistics-operations/Vehicle
     (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/eventType :logistics-operations/eventTimestamp :logistics-operations/geolocationLat :logistics-operations/geolocationLng :logistics-operations/operatorId :logistics-operations/notes])
-    (:invariant "For any Shipment, the eventTimestamp of each new DeliveryEvent must be greater than or equal to the eventTimestamp of all previously recorde")
-    (:meaning "Ensures that DeliveryEvents for a single Shipment are recorded in strictly increasing chronological order."))
+    (:required [:logistics-operations/entityId :logistics-operations/licensePlate :logistics-operations/vehicleType :logistics-operations/maxPayloadKg :logistics-operations/currentOdometerKm :logistics-operations/isOperational :logistics-operations/lastInspectionAt])
+    (:invariant "currentOccupancy must never exceed capacityUnits; dispatch actions must verify available capacity before creating a Shipment.")
+    (:meaning "governs"))
 
   (class :logistics-operations/Warehouse
     (:extends [:kotoba/Resource])
-    (:implements [:logistics-operations/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :logistics-operations/entityId)
-    (:required [:logistics-operations/entityId :logistics-operations/warehouseCode :logistics-operations/region :logistics-operations/capacityUnits :logistics-operations/currentOccupancy :logistics-operations/isActive :logistics-operations/lastInventoryCheckAt])
+    (:required [:logistics-operations/entityId :logistics-operations/facilityCode :logistics-operations/address :logistics-operations/capacityUnits :logistics-operations/currentOccupancy :logistics-operations/isOperational :logistics-operations/lastAuditAt])
+    (:invariant "Once a DeliveryEvent is recorded, its eventTimestamp and geolocation fields are immutable; corrections require a compensating event.")
+    (:meaning "governs"))
+
+  (class :logistics-operations/DeliveryEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :logistics-operations/entityId)
+    (:required [:logistics-operations/entityId :logistics-operations/shipmentId :logistics-operations/eventType :logistics-operations/eventTimestamp :logistics-operations/geolocationLat :logistics-operations/geolocationLng :logistics-operations/notes])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A physical distribution center or depot in the logistics network that serves as origin or destination for shipments and routes."))
+    (:meaning "An immutable record of a single delivery milestone (pickup, en-route, delivered, failed)."))
 
   (relation :logistics-operations/shipmentAssignedToRoute
     (:from :logistics-operations/Shipment)
     (:to :logistics-operations/DeliveryRoute)
     (:foreign-key :logistics-operations/entityId))
 
-  (relation :logistics-operations/routeOperatedByDriver
+  (relation :logistics-operations/routeAssignedToDriver
     (:from :logistics-operations/DeliveryRoute)
     (:to :logistics-operations/Driver)
     (:foreign-key :logistics-operations/entityId))
 
-  (relation :logistics-operations/routeUsesVehicle
-    (:from :logistics-operations/DeliveryRoute)
+  (relation :logistics-operations/driverOperatesVehicle
+    (:from :logistics-operations/Driver)
     (:to :logistics-operations/Vehicle)
     (:foreign-key :logistics-operations/entityId))
 
-  (relation :logistics-operations/shipmentHasEvents
+  (relation :logistics-operations/warehouseDispatchesShipment
+    (:from :logistics-operations/Warehouse)
+    (:to :logistics-operations/Shipment)
+    (:foreign-key :logistics-operations/entityId))
+
+  (relation :logistics-operations/shipmentHasDeliveryEvent
     (:from :logistics-operations/Shipment)
     (:to :logistics-operations/DeliveryEvent)
     (:foreign-key :logistics-operations/entityId))
 
-  (relation :logistics-operations/warehouseOriginatesRoute
-    (:from :logistics-operations/Warehouse)
-    (:to :logistics-operations/DeliveryRoute)
-    (:foreign-key :logistics-operations/entityId))
+  (cross-relation :logistics-operations/logisticsOperationsToRepositoryAnchor
+    (:from :logistics-operations/Shipment)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :logistics-operations/repositoryAnchorId))
+
+  (cross-relation :logistics-operations/logisticsOperationsToCanonicalParent
+    (:from :logistics-operations/Shipment)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :logistics-operations/canonicalTargetId))
 
   (action :logistics-operations/dispatch-shipment
     (:target :logistics-operations/Shipment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign a shipment to a delivery route and mark its status as in-transit."))
-
-  (action :logistics-operations/record-delivery-event
-    (:target :logistics-operations/DeliveryEvent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Log a new timestamped event against a shipment with geolocation and operator details."))
+    (:meaning "Assigns a shipment to a delivery route and records the dispatch timestamp."))
 
   (action :logistics-operations/assign-driver-to-route
     (:target :logistics-operations/DeliveryRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Link a driver to a planned route and update the route status to active."))
+    (:meaning "Links a driver to a delivery route and validates license and availability."))
 
   (action :logistics-operations/complete-route
     (:target :logistics-operations/DeliveryRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a route as completed and record actual duration and all associated shipment statuses."))
+    (:meaning "Marks a delivery route as completed and records the completion timestamp."))
+
+  (action :logistics-operations/record-delivery-event
+    (:target :logistics-operations/DeliveryEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable delivery event to a shipment's event timeline."))
 
   (action :logistics-operations/update-vehicle-availability
     (:target :logistics-operations/Vehicle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Toggle a vehicle's availability status and optionally record maintenance timestamp."))
+    (:meaning "Toggles a vehicle's operational status and records the last inspection date."))
 
 )

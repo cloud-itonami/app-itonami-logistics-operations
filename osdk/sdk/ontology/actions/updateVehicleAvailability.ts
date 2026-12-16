@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateVehicleAvailability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,14 +53,14 @@ export namespace updateVehicleAvailability {
       nullable: false;
       type: 'string';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
+    isOperational: {
+      displayName: 'IsOperational';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastMaintenanceAt: {
-      displayName: 'LastMaintenanceAt';
+    lastInspectionAt: {
+      displayName: 'LastInspectionAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -70,6 +76,18 @@ export namespace updateVehicleAvailability {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace updateVehicleAvailability {
   };
 
   /**
-   * Toggle a vehicle's availability status and optionally record maintenance timestamp.
+   * Toggles a vehicle's operational status and records the last inspection date.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly currentOdometerKm?: ActionParam.PrimitiveType<'double'> | null;
@@ -107,13 +127,17 @@ export namespace updateVehicleAvailability {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastMaintenanceAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastInspectionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly licensePlate: ActionParam.PrimitiveType<'string'>;
 
     readonly maxPayloadKg: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace updateVehicleAvailability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Toggle a vehicle's availability status and optionally record maintenance timestamp.
+     * Toggles a vehicle's operational status and records the last inspection date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateVehicleAvailability.Params,
@@ -140,22 +164,25 @@ export namespace updateVehicleAvailability {
 }
 
 /**
- * Toggle a vehicle's availability status and optionally record maintenance timestamp.
+ * Toggles a vehicle's operational status and records the last inspection date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} [currentOdometerKm]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMaintenanceAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionAt]
  * @param {ActionParam.PrimitiveType<"string">} licensePlate
  * @param {ActionParam.PrimitiveType<"double">} maxPayloadKg
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} vehicleType
@@ -163,7 +190,7 @@ export namespace updateVehicleAvailability {
 export interface updateVehicleAvailability extends ActionDefinition<updateVehicleAvailability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateVehicleAvailability';
-    description: "Toggle a vehicle's availability status and optionally record maintenance timestamp.";
+    description: "Toggles a vehicle's operational status and records the last inspection date.";
     displayName: 'Update Vehicle Availability';
     modifiedEntities: {
       Vehicle: {

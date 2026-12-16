@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.logisticsoperations" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiLogisticsOperations" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Logistics Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Domain ontology for delivery and routing operations covering shipments, routes, vehicles, drivers, and delivery events within the Itonami logistics platform." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Delivery and routing domain ontology covering shipments, routes, drivers, vehicles, warehouses, and delivery events for the lo (Logistics Operations) appview." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "logisticsOperationsToRepositoryAnchor",
+    "fromObject": "Shipment",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "logisticsOperationsToCanonicalParent",
+    "fromObject": "Shipment",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/logistics-operations-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -19,18 +41,14 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "Shipment": "entityId",
   "DeliveryRoute": "entityId",
-  "Vehicle": "entityId",
   "Driver": "entityId",
-  "DeliveryEvent": "entityId",
-  "Warehouse": "entityId"
+  "Vehicle": "entityId",
+  "Warehouse": "entityId",
+  "DeliveryEvent": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "dispatch-shipment": {
     "objectType": "Shipment",
-    "primaryKey": "entityId"
-  },
-  "record-delivery-event": {
-    "objectType": "DeliveryEvent",
     "primaryKey": "entityId"
   },
   "assign-driver-to-route": {
@@ -39,6 +57,10 @@ export const ACTION_BINDINGS = {
   },
   "complete-route": {
     "objectType": "DeliveryRoute",
+    "primaryKey": "entityId"
+  },
+  "record-delivery-event": {
+    "objectType": "DeliveryEvent",
     "primaryKey": "entityId"
   },
   "update-vehicle-availability": {

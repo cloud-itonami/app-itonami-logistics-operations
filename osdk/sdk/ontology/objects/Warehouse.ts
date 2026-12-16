@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryRoute } from './DeliveryRoute.js';
+import type { Shipment } from './Shipment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,40 @@ import type {
 
 export namespace Warehouse {
   export type PropertyKeys =
+    | 'address'
+    | 'canonicalTargetId'
     | 'capacityUnits'
     | 'createdAt'
     | 'currentOccupancy'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'facilityCode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInventoryCheckAt'
-    | 'region'
+    | 'isOperational'
+    | 'lastAuditAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'warehouseCode';
+    | 'validationDigest';
 
   export interface Links {
-    readonly routesFromWarehouse: DeliveryRoute.ObjectSet;
+    readonly shipment: Shipment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Address'
+     */
+    readonly address: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,27 +90,39 @@ export namespace Warehouse {
     /**
      *   property status: active
      *
+     *   display name: 'FacilityCode'
+     */
+    readonly facilityCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsOperational'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInventoryCheckAt'
+     *   display name: 'LastAuditAt'
      */
-    readonly lastInventoryCheckAt: $PropType['timestamp'] | undefined;
+    readonly lastAuditAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Region'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly region: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +135,6 @@ export namespace Warehouse {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WarehouseCode'
-     */
-    readonly warehouseCode: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface Warehouse extends $ObjectTypeDefinition {
     strictProps: Warehouse.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Warehouse';
-    description: 'A physical distribution center or depot in the logistics network that serves as origin or destination for shipments and routes.';
+    description: 'A physical distribution center that dispatches shipments and serves as a driver home base.';
     displayName: 'Warehouse';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface Warehouse extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routesFromWarehouse: $ObjectMetadata.Link<DeliveryRoute, true>;
+      shipment: $ObjectMetadata.Link<Shipment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Address'
+       */
+      address: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +237,39 @@ export interface Warehouse extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FacilityCode'
+       */
+      facilityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsOperational'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInventoryCheckAt'
+       *   display name: 'LastAuditAt'
        */
-      lastInventoryCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Region'
+       *   display name: 'OntologyVerificationState'
        */
-      region: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +282,6 @@ export interface Warehouse extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WarehouseCode'
-       */
-      warehouseCode: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Warehouse';
     status: 'ACTIVE';
