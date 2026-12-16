@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchShipment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace dispatchShipment {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +59,26 @@ export namespace dispatchShipment {
       nullable: false;
       type: 'string';
     };
-    isPriority: {
-      displayName: 'IsPriority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    originWarehouseCode: {
-      displayName: 'OriginWarehouseCode';
+    originWarehouseId: {
+      displayName: 'OriginWarehouseId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,12 +110,16 @@ export namespace dispatchShipment {
   };
 
   /**
-   * Assign a shipment to a delivery route and mark its status as in-transit.
+   * Assigns a shipment to a delivery route and records the dispatch timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly destinationAddress: ActionParam.PrimitiveType<'string'>;
+
+    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,11 +129,13 @@ export namespace dispatchShipment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPriority?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originWarehouseCode: ActionParam.PrimitiveType<'string'>;
+    readonly originWarehouseId: ActionParam.PrimitiveType<'string'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly priority?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trackingNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace dispatchShipment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a shipment to a delivery route and mark its status as in-transit.
+     * Assigns a shipment to a delivery route and records the dispatch timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchShipment.Params,
@@ -140,21 +164,24 @@ export namespace dispatchShipment {
 }
 
 /**
- * Assign a shipment to a delivery route and mark its status as in-transit.
+ * Assigns a shipment to a delivery route and records the dispatch timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} destinationAddress
+ * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPriority]
- * @param {ActionParam.PrimitiveType<"string">} originWarehouseCode
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originWarehouseId
+ * @param {ActionParam.PrimitiveType<"string">} [priority]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} trackingNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace dispatchShipment {
 export interface dispatchShipment extends ActionDefinition<dispatchShipment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchShipment';
-    description: 'Assign a shipment to a delivery route and mark its status as in-transit.';
+    description: 'Assigns a shipment to a delivery route and records the dispatch timestamp.';
     displayName: 'Dispatch Shipment';
     modifiedEntities: {
       Shipment: {

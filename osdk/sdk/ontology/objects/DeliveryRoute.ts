@@ -3,8 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Shipment } from './Shipment.js';
 import type { Driver } from './Driver.js';
-import type { Vehicle } from './Vehicle.js';
-import type { Warehouse } from './Warehouse.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +18,47 @@ import type {
 
 export namespace DeliveryRoute {
   export type PropertyKeys =
-    | 'actualDurationMinutes'
+    | 'assignedDriverId'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'plannedDurationMinutes'
+    | 'ontologyVerificationState'
+    | 'plannedStops'
+    | 'repositoryAnchorId'
     | 'routeCode'
-    | 'startDepotCode'
-    | 'status'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRoute: $SingleLinkAccessor<Shipment>;
-    readonly originWarehouse: $SingleLinkAccessor<Warehouse>;
-    readonly routesAssignedTo: Driver.ObjectSet;
-    readonly routesUsing: Vehicle.ObjectSet;
+    readonly driver: Driver.ObjectSet;
+    readonly shipments: $SingleLinkAccessor<Shipment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualDurationMinutes'
+     *   display name: 'AssignedDriverId'
      */
-    readonly actualDurationMinutes: $PropType['integer'] | undefined;
+    readonly assignedDriverId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +80,12 @@ export namespace DeliveryRoute {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedDurationMinutes'
+     */
+    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,9 +98,21 @@ export namespace DeliveryRoute {
     /**
      *   property status: active
      *
-     *   display name: 'PlannedDurationMinutes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedDurationMinutes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlannedStops'
+     */
+    readonly plannedStops: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +122,9 @@ export namespace DeliveryRoute {
     /**
      *   property status: active
      *
-     *   display name: 'StartDepotCode'
+     *   display name: 'StartedAt'
      */
-    readonly startDepotCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +167,7 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
     strictProps: DeliveryRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeliveryRoute';
-    description: 'A planned or executed route connecting a sequence of stops, used to optimize driver paths and estimate delivery windows.';
+    description: 'An ordered sequence of stops assigned to a driver for a given operational day.';
     displayName: 'Delivery Route';
     icon: {
       type: 'blueprint';
@@ -152,16 +176,14 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoute: $ObjectMetadata.Link<Shipment, false>;
-      originWarehouse: $ObjectMetadata.Link<Warehouse, false>;
-      routesAssignedTo: $ObjectMetadata.Link<Driver, true>;
-      routesUsing: $ObjectMetadata.Link<Vehicle, true>;
+      driver: $ObjectMetadata.Link<Driver, true>;
+      shipments: $ObjectMetadata.Link<Shipment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +192,21 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActualDurationMinutes'
+       *   display name: 'AssignedDriverId'
        */
-      actualDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      assignedDriverId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +228,12 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedDurationMinutes'
+       */
+      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,9 +246,21 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlannedDurationMinutes'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlannedStops'
+       */
+      plannedStops: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +270,9 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartDepotCode'
+       *   display name: 'StartedAt'
        */
-      startDepotCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

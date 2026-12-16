@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeliveryRoute } from './DeliveryRoute.js';
+import type { Vehicle } from './Vehicle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,41 @@ import type {
 
 export namespace Driver {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'driverName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fullName'
     | 'governanceStatus'
-    | 'homeDepotCode'
-    | 'isActive'
-    | 'licenseClass'
-    | 'shiftStart'
-    | 'totalDeliveriesToday'
+    | 'homeBaseWarehouseId'
+    | 'isAvailable'
+    | 'lastActiveAt'
+    | 'licenseNumber'
+    | 'maxDailyStops'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatingDriver: $SingleLinkAccessor<DeliveryRoute>;
+    readonly routes: $SingleLinkAccessor<DeliveryRoute>;
+    readonly vehicle: Vehicle.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DriverName'
+     *   display name: 'CreatedAt'
      */
-    readonly driverName: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +74,57 @@ export namespace Driver {
     /**
      *   property status: active
      *
+     *   display name: 'FullName'
+     */
+    readonly fullName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HomeDepotCode'
+     *   display name: 'HomeBaseWarehouseId'
      */
-    readonly homeDepotCode: $PropType['string'] | undefined;
+    readonly homeBaseWarehouseId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsAvailable'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseClass'
+     *   display name: 'LastActiveAt'
      */
-    readonly licenseClass: $PropType['string'] | undefined;
+    readonly lastActiveAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'LicenseNumber'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly licenseNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDeliveriesToday'
+     *   display name: 'MaxDailyStops'
      */
-    readonly totalDeliveriesToday: $PropType['integer'] | undefined;
+    readonly maxDailyStops: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface Driver extends $ObjectTypeDefinition {
     strictProps: Driver.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Driver';
-    description: 'A licensed driver assigned to operate vehicles and execute delivery routes within the logistics network.';
+    description: 'A licensed operator responsible for executing delivery routes.';
     displayName: 'Driver';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface Driver extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingDriver: $ObjectMetadata.Link<DeliveryRoute, false>;
+      routes: $ObjectMetadata.Link<DeliveryRoute, false>;
+      vehicle: $ObjectMetadata.Link<Vehicle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +192,15 @@ export interface Driver extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DriverName'
+       *   display name: 'CreatedAt'
        */
-      driverName: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +222,57 @@ export interface Driver extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FullName'
+       */
+      fullName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HomeDepotCode'
+       *   display name: 'HomeBaseWarehouseId'
        */
-      homeDepotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      homeBaseWarehouseId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsAvailable'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseClass'
+       *   display name: 'LastActiveAt'
        */
-      licenseClass: $PropertyDef<'string', 'nullable', 'single'>;
+      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'LicenseNumber'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDeliveriesToday'
+       *   display name: 'MaxDailyStops'
        */
-      totalDeliveriesToday: $PropertyDef<'integer', 'nullable', 'single'>;
+      maxDailyStops: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

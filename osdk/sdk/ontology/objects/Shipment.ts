@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeliveryRoute } from './DeliveryRoute.js';
+import type { Warehouse } from './Warehouse.js';
 import type { DeliveryEvent } from './DeliveryEvent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +21,38 @@ import type {
 
 export namespace Shipment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'destinationAddress'
+    | 'dispatchedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPriority'
-    | 'originWarehouseCode'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'originWarehouseId'
+    | 'priority'
+    | 'repositoryAnchorId'
     | 'trackingNumber'
     | 'updatedAt'
     | 'validationDigest'
     | 'weightKg';
 
   export interface Links {
-    readonly deliveryEvents: DeliveryEvent.ObjectSet;
-    readonly shipmentsOnRoute: DeliveryRoute.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly deliveryEvent: DeliveryEvent.ObjectSet;
+    readonly dispatchedShipments: $SingleLinkAccessor<Warehouse>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly route: DeliveryRoute.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +65,12 @@ export namespace Shipment {
      *   display name: 'DestinationAddress'
      */
     readonly destinationAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DispatchedAt'
+     */
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +98,27 @@ export namespace Shipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsPriority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPriority: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginWarehouseCode'
+     *   display name: 'OriginWarehouseId'
      */
-    readonly originWarehouseCode: $PropType['string'] | undefined;
+    readonly originWarehouseId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'Priority'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly priority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +173,7 @@ export interface Shipment extends $ObjectTypeDefinition {
     strictProps: Shipment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Shipment';
-    description: 'A delivery unit tracked from dispatch to final delivery, representing a single parcel or pallet moving through the logistics network.';
+    description: 'A parcel or freight unit tracked from warehouse dispatch through final delivery.';
     displayName: 'Shipment';
     icon: {
       type: 'blueprint';
@@ -155,19 +182,28 @@ export interface Shipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveryEvents: $ObjectMetadata.Link<DeliveryEvent, true>;
-      shipmentsOnRoute: $ObjectMetadata.Link<DeliveryRoute, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      deliveryEvent: $ObjectMetadata.Link<DeliveryEvent, true>;
+      dispatchedShipments: $ObjectMetadata.Link<Warehouse, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      route: $ObjectMetadata.Link<DeliveryRoute, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +216,12 @@ export interface Shipment extends $ObjectTypeDefinition {
        *   display name: 'DestinationAddress'
        */
       destinationAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DispatchedAt'
+       */
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +249,27 @@ export interface Shipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPriority'
+       *   display name: 'OntologyVerificationState'
        */
-      isPriority: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginWarehouseCode'
+       *   display name: 'OriginWarehouseId'
        */
-      originWarehouseCode: $PropertyDef<'string', 'nullable', 'single'>;
+      originWarehouseId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'Priority'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      priority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-logistics-operations under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objShipment = defineObject({
   apiName: "Shipment",
   displayName: "Shipment",
   pluralDisplayName: "Shipments",
-  description: "A delivery unit tracked from dispatch to final delivery, representing a single parcel or pallet moving through the logistics network.",
+  description: "A parcel or freight unit tracked from warehouse dispatch through final delivery.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     trackingNumber: str(),
-    originWarehouseCode: str(),
+    originWarehouseId: str(),
     destinationAddress: str(),
     weightKg: dbl(),
-    status: str(),
-    isPriority: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    priority: str(),
+    dispatchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,46 +156,25 @@ export const objDeliveryRoute = defineObject({
   apiName: "DeliveryRoute",
   displayName: "Delivery Route",
   pluralDisplayName: "Delivery Routes",
-  description: "A planned or executed route connecting a sequence of stops, used to optimize driver paths and estimate delivery windows.",
+  description: "An ordered sequence of stops assigned to a driver for a given operational day.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     routeCode: str(),
-    plannedDurationMinutes: int(),
-    actualDurationMinutes: int(),
-    startDepotCode: str(),
-    status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVehicle = defineObject({
-  apiName: "Vehicle",
-  displayName: "Vehicle",
-  pluralDisplayName: "Vehicles",
-  description: "A delivery vehicle registered in the fleet management system, capable of carrying shipments along assigned routes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    licensePlate: str(),
-    vehicleType: str(),
-    maxPayloadKg: dbl(),
-    currentOdometerKm: dbl(),
-    isAvailable: bool(),
-    lastMaintenanceAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    assignedDriverId: str(),
+    plannedStops: int(),
+    estimatedDurationMinutes: int(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,47 +184,53 @@ export const objDriver = defineObject({
   apiName: "Driver",
   displayName: "Driver",
   pluralDisplayName: "Drivers",
-  description: "A licensed driver assigned to operate vehicles and execute delivery routes within the logistics network.",
+  description: "A licensed operator responsible for executing delivery routes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    driverName: str(),
-    licenseClass: str(),
-    homeDepotCode: str(),
-    shiftStart: ts(),
-    isActive: bool(),
-    totalDeliveriesToday: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fullName: str(),
+    licenseNumber: str(),
+    homeBaseWarehouseId: str(),
+    maxDailyStops: int(),
+    isAvailable: bool(),
+    lastActiveAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDeliveryEvent = defineObject({
-  apiName: "DeliveryEvent",
-  displayName: "Delivery Event",
-  pluralDisplayName: "Delivery Events",
-  description: "A timestamped event in the delivery lifecycle, such as pickup, in-transit scan, attempted delivery, or successful completion.",
+export const objVehicle = defineObject({
+  apiName: "Vehicle",
+  displayName: "Vehicle",
+  pluralDisplayName: "Vehicles",
+  description: "A motorized transport unit used for route execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    eventType: str(),
-    eventTimestamp: ts(),
-    geolocationLat: dbl(),
-    geolocationLng: dbl(),
-    operatorId: str(),
-    notes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    licensePlate: str(),
+    vehicleType: str(),
+    maxPayloadKg: dbl(),
+    currentOdometerKm: dbl(),
+    isOperational: bool(),
+    lastInspectionAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,22 +240,53 @@ export const objWarehouse = defineObject({
   apiName: "Warehouse",
   displayName: "Warehouse",
   pluralDisplayName: "Warehouses",
-  description: "A physical distribution center or depot in the logistics network that serves as origin or destination for shipments and routes.",
+  description: "A physical distribution center that dispatches shipments and serves as a driver home base.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    warehouseCode: str(),
-    region: str(),
+    facilityCode: str(),
+    address: str(),
     capacityUnits: int(),
     currentOccupancy: int(),
-    isActive: bool(),
-    lastInventoryCheckAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isOperational: bool(),
+    lastAuditAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDeliveryEvent = defineObject({
+  apiName: "DeliveryEvent",
+  displayName: "Delivery Event",
+  pluralDisplayName: "Delivery Events",
+  description: "An immutable record of a single delivery milestone (pickup, en-route, delivered, failed).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    shipmentId: str(),
+    eventType: str(),
+    eventTimestamp: ts(),
+    geolocationLat: dbl(),
+    geolocationLng: dbl(),
+    notes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -234,146 +297,173 @@ export const linkShipmentAssignedToRoute = defineLink({
   one: {
     object: objShipment,
     metadata: {
-      apiName: "shipmentsOnRoute",
-      displayName: "shipmentsOnRoute",
-      pluralDisplayName: "shipmentsOnRoute",
+      apiName: "route",
+      displayName: "route",
+      pluralDisplayName: "route",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDeliveryRoute,
     metadata: {
-      apiName: "assignedRoute",
-      displayName: "assignedRoute",
-      pluralDisplayName: "assignedRoute",
+      apiName: "shipments",
+      displayName: "shipments",
+      pluralDisplayName: "shipments",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteOperatedByDriver = defineLink({
-  apiName: "routeOperatedByDriver",
+export const linkRouteAssignedToDriver = defineLink({
+  apiName: "routeAssignedToDriver",
   one: {
     object: objDeliveryRoute,
     metadata: {
-      apiName: "routesAssignedTo",
-      displayName: "routesAssignedTo",
-      pluralDisplayName: "routesAssignedTo",
+      apiName: "driver",
+      displayName: "driver",
+      pluralDisplayName: "driver",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDriver,
     metadata: {
-      apiName: "operatingDriver",
-      displayName: "operatingDriver",
-      pluralDisplayName: "operatingDriver",
+      apiName: "routes",
+      displayName: "routes",
+      pluralDisplayName: "routes",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteUsesVehicle = defineLink({
-  apiName: "routeUsesVehicle",
+export const linkDriverOperatesVehicle = defineLink({
+  apiName: "driverOperatesVehicle",
   one: {
-    object: objDeliveryRoute,
+    object: objDriver,
     metadata: {
-      apiName: "routesUsing",
-      displayName: "routesUsing",
-      pluralDisplayName: "routesUsing",
+      apiName: "vehicle",
+      displayName: "vehicle",
+      pluralDisplayName: "vehicle",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVehicle,
     metadata: {
-      apiName: "assignedVehicle",
-      displayName: "assignedVehicle",
-      pluralDisplayName: "assignedVehicle",
+      apiName: "drivers",
+      displayName: "drivers",
+      pluralDisplayName: "drivers",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShipmentHasEvents = defineLink({
-  apiName: "shipmentHasEvents",
+export const linkWarehouseDispatchesShipment = defineLink({
+  apiName: "warehouseDispatchesShipment",
+  one: {
+    object: objWarehouse,
+    metadata: {
+      apiName: "shipment",
+      displayName: "shipment",
+      pluralDisplayName: "shipment",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShipment,
+    metadata: {
+      apiName: "dispatchedShipments",
+      displayName: "dispatchedShipments",
+      pluralDisplayName: "dispatchedShipments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkShipmentHasDeliveryEvent = defineLink({
+  apiName: "shipmentHasDeliveryEvent",
   one: {
     object: objShipment,
     metadata: {
-      apiName: "deliveryEvents",
-      displayName: "deliveryEvents",
-      pluralDisplayName: "deliveryEvents",
+      apiName: "deliveryEvent",
+      displayName: "deliveryEvent",
+      pluralDisplayName: "deliveryEvent",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDeliveryEvent,
     metadata: {
-      apiName: "parentShipment",
-      displayName: "parentShipment",
-      pluralDisplayName: "parentShipment",
+      apiName: "events",
+      displayName: "events",
+      pluralDisplayName: "events",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWarehouseOriginatesRoute = defineLink({
-  apiName: "warehouseOriginatesRoute",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "logisticsOperationsToRepositoryAnchor",
   one: {
-    object: objWarehouse,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "routesFromWarehouse",
-      displayName: "routesFromWarehouse",
-      pluralDisplayName: "routesFromWarehouse",
+      apiName: "logisticsOperationsGovernedRecords",
+      displayName: "logisticsOperationsGovernedRecords",
+      pluralDisplayName: "logisticsOperationsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDeliveryRoute,
+    object: objShipment,
     metadata: {
-      apiName: "originWarehouse",
-      displayName: "originWarehouse",
-      pluralDisplayName: "originWarehouse",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "logisticsOperationsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "logisticsOperationsDomainItems",
+      displayName: "logisticsOperationsDomainItems",
+      pluralDisplayName: "logisticsOperationsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShipment,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionDispatchShipment = defineCreateObjectAction({
   objectType: objShipment,
   apiName: "dispatch-shipment",
   displayName: "Dispatch Shipment",
-  description: "Assign a shipment to a delivery route and mark its status as in-transit.",
+  description: "Assigns a shipment to a delivery route and records the dispatch timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     trackingNumber: reqStr(),
-    originWarehouseCode: reqStr(),
+    originWarehouseId: reqStr(),
     destinationAddress: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordDeliveryEvent = defineCreateObjectAction({
-  objectType: objDeliveryEvent,
-  apiName: "record-delivery-event",
-  displayName: "Record Delivery Event",
-  description: "Log a new timestamped event against a shipment with geolocation and operator details.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    eventType: reqStr(),
-    eventTimestamp: reqTs(),
-    geolocationLat: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +476,13 @@ export const actionAssignDriverToRoute = defineCreateObjectAction({
   objectType: objDeliveryRoute,
   apiName: "assign-driver-to-route",
   displayName: "Assign Driver to Route",
-  description: "Link a driver to a planned route and update the route status to active.",
+  description: "Links a driver to a delivery route and validates license and availability.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     routeCode: reqStr(),
-    plannedDurationMinutes: reqInt(),
-    actualDurationMinutes: reqInt(),
+    assignedDriverId: reqStr(),
+    plannedStops: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +495,32 @@ export const actionCompleteRoute = defineCreateObjectAction({
   objectType: objDeliveryRoute,
   apiName: "complete-route",
   displayName: "Complete Route",
-  description: "Mark a route as completed and record actual duration and all associated shipment statuses.",
+  description: "Marks a delivery route as completed and records the completion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     routeCode: reqStr(),
-    plannedDurationMinutes: reqInt(),
-    actualDurationMinutes: reqInt(),
+    assignedDriverId: reqStr(),
+    plannedStops: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordDeliveryEvent = defineCreateObjectAction({
+  objectType: objDeliveryEvent,
+  apiName: "record-delivery-event",
+  displayName: "Record Delivery Event",
+  description: "Appends an immutable delivery event to a shipment's event timeline.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    shipmentId: reqStr(),
+    eventType: reqStr(),
+    eventTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,7 +533,7 @@ export const actionUpdateVehicleAvailability = defineCreateObjectAction({
   objectType: objVehicle,
   apiName: "update-vehicle-availability",
   displayName: "Update Vehicle Availability",
-  description: "Toggle a vehicle's availability status and optionally record maintenance timestamp.",
+  description: "Toggles a vehicle's operational status and records the last inspection date.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

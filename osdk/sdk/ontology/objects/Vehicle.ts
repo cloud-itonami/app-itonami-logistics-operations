@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryRoute } from './DeliveryRoute.js';
+import type { Driver } from './Driver.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,34 @@ import type {
 
 export namespace Vehicle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentOdometerKm'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'lastMaintenanceAt'
+    | 'isOperational'
+    | 'lastInspectionAt'
     | 'licensePlate'
     | 'maxPayloadKg'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vehicleType';
 
   export interface Links {
-    readonly assignedVehicle: $SingleLinkAccessor<DeliveryRoute>;
+    readonly drivers: $SingleLinkAccessor<Driver>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +84,15 @@ export namespace Vehicle {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'IsOperational'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'LastInspectionAt'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +105,18 @@ export namespace Vehicle {
      *   display name: 'MaxPayloadKg'
      */
     readonly maxPayloadKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface Vehicle extends $ObjectTypeDefinition {
     strictProps: Vehicle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Vehicle';
-    description: 'A delivery vehicle registered in the fleet management system, capable of carrying shipments along assigned routes.';
+    description: 'A motorized transport unit used for route execution.';
     displayName: 'Vehicle';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface Vehicle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedVehicle: $ObjectMetadata.Link<DeliveryRoute, false>;
+      drivers: $ObjectMetadata.Link<Driver, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +231,15 @@ export interface Vehicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'IsOperational'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'LastInspectionAt'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +252,18 @@ export interface Vehicle extends $ObjectTypeDefinition {
        *   display name: 'MaxPayloadKg'
        */
       maxPayloadKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

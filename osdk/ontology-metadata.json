@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-driver-to-route": {
       "apiName": "assign-driver-to-route",
-      "description": "Link a driver to a planned route and update the route status to active.",
+      "description": "Links a driver to a delivery route and validates license and availability.",
       "displayName": "Assign Driver to Route",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "actualDurationMinutes": {
+        "assignedDriverId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActualDurationMinutes",
+          "displayName": "AssignedDriverId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -45,6 +63,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationMinutes",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -109,13 +136,31 @@
             }
           }
         },
-        "plannedDurationMinutes": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "plannedStops": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PlannedDurationMinutes",
+          "displayName": "PlannedStops",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "routeCode": {
@@ -127,21 +172,12 @@
           "required": true,
           "typeClasses": []
         },
-        "startDepotCode": {
+        "startedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartDepotCode",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
+          "displayName": "StartedAt",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "complete-route": {
       "apiName": "complete-route",
-      "description": "Mark a route as completed and record actual duration and all associated shipment statuses.",
+      "description": "Marks a delivery route as completed and records the completion timestamp.",
       "displayName": "Complete Route",
       "operations": [
         {
@@ -178,13 +214,31 @@
         }
       ],
       "parameters": {
-        "actualDurationMinutes": {
+        "assignedDriverId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActualDurationMinutes",
+          "displayName": "AssignedDriverId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -212,6 +266,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationMinutes",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -276,13 +339,31 @@
             }
           }
         },
-        "plannedDurationMinutes": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "plannedStops": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PlannedDurationMinutes",
+          "displayName": "PlannedStops",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "routeCode": {
@@ -294,21 +375,12 @@
           "required": true,
           "typeClasses": []
         },
-        "startDepotCode": {
+        "startedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartDepotCode",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
+          "displayName": "StartedAt",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +408,7 @@
     },
     "dispatch-shipment": {
       "apiName": "dispatch-shipment",
-      "description": "Assign a shipment to a delivery route and mark its status as in-transit.",
+      "description": "Assigns a shipment to a delivery route and records the dispatch timestamp.",
       "displayName": "Dispatch Shipment",
       "operations": [
         {
@@ -345,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -361,6 +442,15 @@
           "description": "",
           "displayName": "DestinationAddress",
           "required": true,
+          "typeClasses": []
+        },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -443,30 +533,39 @@
             }
           }
         },
-        "isPriority": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPriority",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "originWarehouseCode": {
+        "originWarehouseId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginWarehouseCode",
+          "displayName": "OriginWarehouseId",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "priority": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "Priority",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +611,7 @@
     },
     "record-delivery-event": {
       "apiName": "record-delivery-event",
-      "description": "Log a new timestamped event against a shipment with geolocation and operator details.",
+      "description": "Appends an immutable delivery event to a shipment's event timeline.",
       "displayName": "Record Delivery Event",
       "operations": [
         {
@@ -521,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -599,7 +707,7 @@
           },
           "description": "",
           "displayName": "GeolocationLat",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "geolocationLng": {
@@ -655,13 +763,31 @@
           "required": false,
           "typeClasses": []
         },
-        "operatorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shipmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShipmentId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +814,7 @@
     },
     "update-vehicle-availability": {
       "apiName": "update-vehicle-availability",
-      "description": "Toggle a vehicle's availability status and optionally record maintenance timestamp.",
+      "description": "Toggles a vehicle's operational status and records the last inspection date.",
       "displayName": "Update Vehicle Availability",
       "operations": [
         {
@@ -697,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -795,21 +930,21 @@
             }
           }
         },
-        "isAvailable": {
+        "isOperational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAvailable",
+          "displayName": "IsOperational",
           "required": false,
           "typeClasses": []
         },
-        "lastMaintenanceAt": {
+        "lastInspectionAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastMaintenanceAt",
+          "displayName": "LastInspectionAt",
           "required": false,
           "typeClasses": []
         },
@@ -829,6 +964,24 @@
           "description": "",
           "displayName": "MaxPayloadKg",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-logistics-operations under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DeliveryEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1129,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentShipment",
+          "apiName": "events",
           "cardinality": "ONE",
-          "displayName": "parentShipment",
+          "displayName": "events",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Shipment.shipment-has-events.DeliveryEvent",
+          "linkTypeRid": "ri.Shipment.shipment-has-delivery-event.DeliveryEvent",
           "objectTypeApiName": "Shipment",
           "status": "ACTIVE"
         }
@@ -997,7 +1142,7 @@
         "aliases": [],
         "apiName": "DeliveryEvent",
         "datasources": [],
-        "description": "A timestamped event in the delivery lifecycle, such as pickup, in-transit scan, attempted delivery, or successful completion.",
+        "description": "An immutable record of a single delivery milestone (pickup, en-route, delivered, failed).",
         "displayName": "Delivery Event",
         "icon": {
           "color": "#2D72D2",
@@ -1007,6 +1152,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeliveryEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1127,12 +1284,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.DeliveryEvent.operatorId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeliveryEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeliveryEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shipmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShipmentId",
+            "rid": "ri.DeliveryEvent.shipmentId",
             "status": {
               "type": "active"
             },
@@ -1173,7 +1354,7 @@
     "DeliveryRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1182,37 +1363,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedRoute",
+          "apiName": "shipments",
           "cardinality": "ONE",
-          "displayName": "assignedRoute",
+          "displayName": "shipments",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Shipment.shipment-assigned-to-route.DeliveryRoute",
           "objectTypeApiName": "Shipment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "routesAssignedTo",
+          "apiName": "driver",
           "cardinality": "MANY",
-          "displayName": "routesAssignedTo",
-          "linkTypeRid": "ri.DeliveryRoute.route-operated-by-driver.Driver",
+          "displayName": "driver",
+          "linkTypeRid": "ri.DeliveryRoute.route-assigned-to-driver.Driver",
           "objectTypeApiName": "Driver",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "routesUsing",
-          "cardinality": "MANY",
-          "displayName": "routesUsing",
-          "linkTypeRid": "ri.DeliveryRoute.route-uses-vehicle.Vehicle",
-          "objectTypeApiName": "Vehicle",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "originWarehouse",
-          "cardinality": "ONE",
-          "displayName": "originWarehouse",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Warehouse.warehouse-originates-route.DeliveryRoute",
-          "objectTypeApiName": "Warehouse",
           "status": "ACTIVE"
         }
       ],
@@ -1220,7 +1384,7 @@
         "aliases": [],
         "apiName": "DeliveryRoute",
         "datasources": [],
-        "description": "A planned or executed route connecting a sequence of stops, used to optimize driver paths and estimate delivery windows.",
+        "description": "An ordered sequence of stops assigned to a driver for a given operational day.",
         "displayName": "Delivery Route",
         "icon": {
           "color": "#2D72D2",
@@ -1230,12 +1394,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actualDurationMinutes": {
+          "assignedDriverId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActualDurationMinutes",
-            "rid": "ri.DeliveryRoute.actualDurationMinutes",
+            "displayName": "AssignedDriverId",
+            "rid": "ri.DeliveryRoute.assignedDriverId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeliveryRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.DeliveryRoute.completedAt",
             "status": {
               "type": "active"
             },
@@ -1278,6 +1466,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedDurationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationMinutes",
+            "rid": "ri.DeliveryRoute.estimatedDurationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1302,12 +1502,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedDurationMinutes": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeliveryRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "plannedStops": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PlannedDurationMinutes",
-            "rid": "ri.DeliveryRoute.plannedDurationMinutes",
+            "displayName": "PlannedStops",
+            "rid": "ri.DeliveryRoute.plannedStops",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeliveryRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1326,24 +1550,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startDepotCode": {
+          "startedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "StartDepotCode",
-            "rid": "ri.DeliveryRoute.startDepotCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.DeliveryRoute.status",
+            "displayName": "StartedAt",
+            "rid": "ri.DeliveryRoute.startedAt",
             "status": {
               "type": "active"
             },
@@ -1384,7 +1596,7 @@
     "Driver": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1393,12 +1605,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatingDriver",
+          "apiName": "routes",
           "cardinality": "ONE",
-          "displayName": "operatingDriver",
+          "displayName": "routes",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DeliveryRoute.route-operated-by-driver.Driver",
+          "linkTypeRid": "ri.DeliveryRoute.route-assigned-to-driver.Driver",
           "objectTypeApiName": "DeliveryRoute",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vehicle",
+          "cardinality": "MANY",
+          "displayName": "vehicle",
+          "linkTypeRid": "ri.Driver.driver-operates-vehicle.Vehicle",
+          "objectTypeApiName": "Vehicle",
           "status": "ACTIVE"
         }
       ],
@@ -1406,7 +1626,7 @@
         "aliases": [],
         "apiName": "Driver",
         "datasources": [],
-        "description": "A licensed driver assigned to operate vehicles and execute delivery routes within the logistics network.",
+        "description": "A licensed operator responsible for executing delivery routes.",
         "displayName": "Driver",
         "icon": {
           "color": "#2D72D2",
@@ -1416,24 +1636,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.Driver.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Driver.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "driverName": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DriverName",
-            "rid": "ri.Driver.driverName",
+            "displayName": "CreatedAt",
+            "rid": "ri.Driver.createdAt",
             "status": {
               "type": "active"
             },
@@ -1476,6 +1696,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fullName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FullName",
+            "rid": "ri.Driver.fullName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1488,60 +1720,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "homeDepotCode": {
+          "homeBaseWarehouseId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HomeDepotCode",
-            "rid": "ri.Driver.homeDepotCode",
+            "displayName": "HomeBaseWarehouseId",
+            "rid": "ri.Driver.homeBaseWarehouseId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isAvailable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Driver.isActive",
+            "displayName": "IsAvailable",
+            "rid": "ri.Driver.isAvailable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseClass": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LicenseClass",
-            "rid": "ri.Driver.licenseClass",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shiftStart": {
+          "lastActiveAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ShiftStart",
-            "rid": "ri.Driver.shiftStart",
+            "displayName": "LastActiveAt",
+            "rid": "ri.Driver.lastActiveAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalDeliveriesToday": {
+          "licenseNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LicenseNumber",
+            "rid": "ri.Driver.licenseNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxDailyStops": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalDeliveriesToday",
-            "rid": "ri.Driver.totalDeliveriesToday",
+            "displayName": "MaxDailyStops",
+            "rid": "ri.Driver.maxDailyStops",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Driver.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Driver.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1582,7 +1838,7 @@
     "Shipment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1591,19 +1847,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "shipmentsOnRoute",
+          "apiName": "route",
           "cardinality": "MANY",
-          "displayName": "shipmentsOnRoute",
+          "displayName": "route",
           "linkTypeRid": "ri.Shipment.shipment-assigned-to-route.DeliveryRoute",
           "objectTypeApiName": "DeliveryRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "deliveryEvents",
+          "apiName": "dispatchedShipments",
+          "cardinality": "ONE",
+          "displayName": "dispatchedShipments",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Warehouse.warehouse-dispatches-shipment.Shipment",
+          "objectTypeApiName": "Warehouse",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deliveryEvent",
           "cardinality": "MANY",
-          "displayName": "deliveryEvents",
-          "linkTypeRid": "ri.Shipment.shipment-has-events.DeliveryEvent",
+          "displayName": "deliveryEvent",
+          "linkTypeRid": "ri.Shipment.shipment-has-delivery-event.DeliveryEvent",
           "objectTypeApiName": "DeliveryEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.logistics-operations-to-repository-anchor.Shipment",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.logistics-operations-to-canonical-parent.Shipment",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1611,7 +1894,7 @@
         "aliases": [],
         "apiName": "Shipment",
         "datasources": [],
-        "description": "A delivery unit tracked from dispatch to final delivery, representing a single parcel or pallet moving through the logistics network.",
+        "description": "A parcel or freight unit tracked from warehouse dispatch through final delivery.",
         "displayName": "Shipment",
         "icon": {
           "color": "#2D72D2",
@@ -1621,6 +1904,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Shipment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1639,6 +1934,18 @@
             },
             "displayName": "DestinationAddress",
             "rid": "ri.Shipment.destinationAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.Shipment.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -1693,36 +2000,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPriority": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPriority",
-            "rid": "ri.Shipment.isPriority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Shipment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originWarehouseCode": {
+          "originWarehouseId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginWarehouseCode",
-            "rid": "ri.Shipment.originWarehouseCode",
+            "displayName": "OriginWarehouseId",
+            "rid": "ri.Shipment.originWarehouseId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "priority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.Shipment.status",
+            "displayName": "Priority",
+            "rid": "ri.Shipment.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Shipment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1787,7 +2106,7 @@
     "Vehicle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,12 +2115,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedVehicle",
+          "apiName": "drivers",
           "cardinality": "ONE",
-          "displayName": "assignedVehicle",
+          "displayName": "drivers",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DeliveryRoute.route-uses-vehicle.Vehicle",
-          "objectTypeApiName": "DeliveryRoute",
+          "linkTypeRid": "ri.Driver.driver-operates-vehicle.Vehicle",
+          "objectTypeApiName": "Driver",
           "status": "ACTIVE"
         }
       ],
@@ -1809,7 +2128,7 @@
         "aliases": [],
         "apiName": "Vehicle",
         "datasources": [],
-        "description": "A delivery vehicle registered in the fleet management system, capable of carrying shipments along assigned routes.",
+        "description": "A motorized transport unit used for route execution.",
         "displayName": "Vehicle",
         "icon": {
           "color": "#2D72D2",
@@ -1819,6 +2138,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Vehicle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1891,24 +2222,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAvailable": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAvailable",
-            "rid": "ri.Vehicle.isAvailable",
+            "displayName": "IsOperational",
+            "rid": "ri.Vehicle.isOperational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaintenanceAt": {
+          "lastInspectionAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMaintenanceAt",
-            "rid": "ri.Vehicle.lastMaintenanceAt",
+            "displayName": "LastInspectionAt",
+            "rid": "ri.Vehicle.lastInspectionAt",
             "status": {
               "type": "active"
             },
@@ -1933,6 +2264,30 @@
             },
             "displayName": "MaxPayloadKg",
             "rid": "ri.Vehicle.maxPayloadKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Vehicle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Vehicle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1985,7 +2340,7 @@
     "Warehouse": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1994,11 +2349,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "routesFromWarehouse",
+          "apiName": "shipment",
           "cardinality": "MANY",
-          "displayName": "routesFromWarehouse",
-          "linkTypeRid": "ri.Warehouse.warehouse-originates-route.DeliveryRoute",
-          "objectTypeApiName": "DeliveryRoute",
+          "displayName": "shipment",
+          "linkTypeRid": "ri.Warehouse.warehouse-dispatches-shipment.Shipment",
+          "objectTypeApiName": "Shipment",
           "status": "ACTIVE"
         }
       ],
@@ -2006,7 +2361,7 @@
         "aliases": [],
         "apiName": "Warehouse",
         "datasources": [],
-        "description": "A physical distribution center or depot in the logistics network that serves as origin or destination for shipments and routes.",
+        "description": "A physical distribution center that dispatches shipments and serves as a driver home base.",
         "displayName": "Warehouse",
         "icon": {
           "color": "#2D72D2",
@@ -2016,6 +2371,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "address": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Address",
+            "rid": "ri.Warehouse.address",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Warehouse.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capacityUnits": {
             "dataType": {
               "type": "integer"
@@ -2088,6 +2467,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "facilityCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityCode",
+            "rid": "ri.Warehouse.facilityCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2100,36 +2491,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Warehouse.isActive",
+            "displayName": "IsOperational",
+            "rid": "ri.Warehouse.isOperational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInventoryCheckAt": {
+          "lastAuditAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInventoryCheckAt",
-            "rid": "ri.Warehouse.lastInventoryCheckAt",
+            "displayName": "LastAuditAt",
+            "rid": "ri.Warehouse.lastAuditAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "region": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Region",
-            "rid": "ri.Warehouse.region",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Warehouse.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Warehouse.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2159,18 +2562,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "warehouseCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WarehouseCode",
-            "rid": "ri.Warehouse.warehouseCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Warehouse",
@@ -2178,54 +2569,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "logisticsOperationsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "logisticsOperationsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.logistics-operations-to-repository-anchor.Shipment",
+          "objectTypeApiName": "Shipment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "logisticsOperationsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "logisticsOperationsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.logistics-operations-to-canonical-parent.Shipment",
+          "objectTypeApiName": "Shipment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLogisticsOperations",
-    "description": "Domain ontology for delivery and routing operations covering shipments, routes, vehicles, drivers, and delivery events within the Itonami logistics platform.",
+    "description": "Delivery and routing domain ontology covering shipments, routes, drivers, vehicles, warehouses, and delivery events for the lo (Logistics Operations) appview.",
     "displayName": "Logistics Operations Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-logistics-operations-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

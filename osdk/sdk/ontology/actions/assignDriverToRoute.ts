@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignDriverToRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actualDurationMinutes: {
-      displayName: 'ActualDurationMinutes';
+    assignedDriverId: {
+      displayName: 'AssignedDriverId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +47,12 @@ export namespace assignDriverToRoute {
       nullable: false;
       type: 'string';
     };
+    estimatedDurationMinutes: {
+      displayName: 'EstimatedDurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,11 +65,23 @@ export namespace assignDriverToRoute {
       nullable: false;
       type: 'string';
     };
-    plannedDurationMinutes: {
-      displayName: 'PlannedDurationMinutes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    plannedStops: {
+      displayName: 'PlannedStops';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     routeCode: {
       displayName: 'RouteCode';
@@ -59,17 +89,11 @@ export namespace assignDriverToRoute {
       nullable: false;
       type: 'string';
     };
-    startDepotCode: {
-      displayName: 'StartDepotCode';
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,14 @@ export namespace assignDriverToRoute {
   };
 
   /**
-   * Link a driver to a planned route and update the route status to active.
+   * Links a driver to a delivery route and validates license and availability.
    */
   export interface Params {
-    readonly actualDurationMinutes: ActionParam.PrimitiveType<'integer'>;
+    readonly assignedDriverId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +125,21 @@ export namespace assignDriverToRoute {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedDurationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly plannedDurationMinutes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly plannedStops: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly routeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly startDepotCode?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace assignDriverToRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Link a driver to a planned route and update the route status to active.
+     * Links a driver to a delivery route and validates license and availability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignDriverToRoute.Params,
@@ -132,29 +164,33 @@ export namespace assignDriverToRoute {
 }
 
 /**
- * Link a driver to a planned route and update the route status to active.
+ * Links a driver to a delivery route and validates license and availability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} actualDurationMinutes
+ * @param {ActionParam.PrimitiveType<"string">} assignedDriverId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMinutes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} plannedDurationMinutes
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} plannedStops
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} routeCode
- * @param {ActionParam.PrimitiveType<"string">} [startDepotCode]
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignDriverToRoute extends ActionDefinition<assignDriverToRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignDriverToRoute';
-    description: 'Link a driver to a planned route and update the route status to active.';
+    description: 'Links a driver to a delivery route and validates license and availability.';
     displayName: 'Assign Driver to Route';
     modifiedEntities: {
       DeliveryRoute: {

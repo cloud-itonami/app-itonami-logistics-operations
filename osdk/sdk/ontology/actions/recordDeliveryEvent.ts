@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordDeliveryEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,7 +56,7 @@ export namespace recordDeliveryEvent {
     geolocationLat: {
       displayName: 'GeolocationLat';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     geolocationLng: {
@@ -71,10 +77,22 @@ export namespace recordDeliveryEvent {
       nullable: true;
       type: 'string';
     };
-    operatorId: {
-      displayName: 'OperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shipmentId: {
+      displayName: 'ShipmentId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +110,11 @@ export namespace recordDeliveryEvent {
   };
 
   /**
-   * Log a new timestamped event against a shipment with geolocation and operator details.
+   * Appends an immutable delivery event to a shipment's event timeline.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -107,7 +127,7 @@ export namespace recordDeliveryEvent {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly geolocationLat: ActionParam.PrimitiveType<'double'>;
+    readonly geolocationLat?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly geolocationLng?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -115,7 +135,11 @@ export namespace recordDeliveryEvent {
 
     readonly notes?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace recordDeliveryEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a new timestamped event against a shipment with geolocation and operator details.
+     * Appends an immutable delivery event to a shipment's event timeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordDeliveryEvent.Params,
@@ -140,30 +164,33 @@ export namespace recordDeliveryEvent {
 }
 
 /**
- * Log a new timestamped event against a shipment with geolocation and operator details.
+ * Appends an immutable delivery event to a shipment's event timeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} eventTimestamp
  * @param {ActionParam.PrimitiveType<"string">} eventType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} geolocationLat
+ * @param {ActionParam.PrimitiveType<"double">} [geolocationLat]
  * @param {ActionParam.PrimitiveType<"double">} [geolocationLng]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [notes]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} shipmentId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordDeliveryEvent extends ActionDefinition<recordDeliveryEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordDeliveryEvent';
-    description: 'Log a new timestamped event against a shipment with geolocation and operator details.';
+    description: "Appends an immutable delivery event to a shipment's event timeline.";
     displayName: 'Record Delivery Event';
     modifiedEntities: {
       DeliveryEvent: {
